@@ -1,8 +1,8 @@
 <div class="profile page">
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <nav class="breadcrumbs">
     <a routerLink="/dashboard">Dashboard</a>
-    <span aria-hidden="true">›</span>
-    <span aria-current="page">Profile</span>
+    <span>›</span>
+    <span>Profile</span>
   </nav>
 
   <header class="page-head">
@@ -13,15 +13,15 @@
   </header>
 
   @if (isLoading) {
-    <p class="loading" role="status">Loading profile...</p>
+    <p class="loading">Loading profile...</p>
   }
 
   @if (!isLoading && errorMessage && !isEditing) {
-    <div class="error" role="alert">{{ errorMessage }}</div>
+    <div class="error">{{ errorMessage }}</div>
   }
 
   @if (!isLoading) {
-    <section class="panel" aria-labelledby="personal-title">
+    <section class="panel">
       <header class="section-head">
         <div>
           <h2 id="personal-title">Personal information</h2>
@@ -51,7 +51,7 @@
         </dl>
 
         @if (successMessage) {
-          <div class="success" role="status">{{ successMessage }}</div>
+          <div class="success">{{ successMessage }}</div>
         }
       } @else {
         <div class="fields">
@@ -67,7 +67,7 @@
           </div>
 
           @if (errorMessage) {
-            <div class="error" role="alert">{{ errorMessage }}</div>
+            <div class="error">{{ errorMessage }}</div>
           }
 
           <div class="buttons">
@@ -80,7 +80,7 @@
       }
     </section>
 
-    <section class="panel" aria-labelledby="password-title">
+    <section class="panel">
       <header class="section-head">
         <div>
           <h2 id="password-title">Change password</h2>
@@ -101,10 +101,10 @@
         </div>
 
         @if (passwordSuccessMessage) {
-          <div class="success" role="status">{{ passwordSuccessMessage }}</div>
+          <div class="success">{{ passwordSuccessMessage }}</div>
         }
         @if (passwordErrorMessage) {
-          <div class="error" role="alert">{{ passwordErrorMessage }}</div>
+          <div class="error">{{ passwordErrorMessage }}</div>
         }
 
         <div class="buttons">

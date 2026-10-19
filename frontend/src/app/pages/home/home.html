@@ -1,10 +1,10 @@
 <div class="home">
   <header class="top">
-    <a class="logo" routerLink="/" aria-label="Planio home">
-      <span class="mark" aria-hidden="true"><span></span><span></span><span></span></span>
+    <a class="logo" routerLink="/">
+      <span class="mark"><span></span><span></span><span></span></span>
       Planio
     </a>
-    <nav class="links" aria-label="Account">
+    <nav class="links">
       @if (auth.getToken()) {
         <a class="btn-main" routerLink="/dashboard">Open dashboard</a>
       } @else {
@@ -15,7 +15,7 @@
   </header>
 
   <main id="home-main">
-    <section class="intro" aria-labelledby="home-title">
+    <section class="intro">
       <div>
         <p class="note">A simple task manager</p>
         <h1 id="home-title">Organize your tasks and projects</h1>
@@ -26,7 +26,7 @@
       </div>
     </section>
 
-    <section class="features" aria-labelledby="features-title">
+    <section class="features">
       <h2 id="features-title">What you can do</h2>
       <div class="feature-list">
         <article>
@@ -44,7 +44,7 @@
       </div>
     </section>
 
-    <section class="start" aria-labelledby="start-title">
+    <section class="start">
       <h2 id="start-title">Start with one board</h2>
       <ol class="steps">
         <li>

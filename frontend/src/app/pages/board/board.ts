@@ -1,10 +1,8 @@
 import {
   ChangeDetectorRef,
   Component,
-  ElementRef,
   OnDestroy,
   OnInit,
-  ViewChild,
 } from '@angular/core';
 
 import { Board as BoardModel} from '../../models/board'
@@ -77,8 +75,6 @@ export class Board implements OnInit, OnDestroy {
   showLeaveConfirm = false;
   isLeaving = false;
   leaveError = '';
-
-  @ViewChild('leaveButton') private leaveButton?: ElementRef<HTMLButtonElement>;
 
   private activeFilters: TaskFilters | null = null;
   private taskRequest?: Subscription;
@@ -248,7 +244,6 @@ export class Board implements OnInit, OnDestroy {
 
     this.showLeaveConfirm = false;
     this.leaveError = '';
-    this.leaveButton?.nativeElement.focus();
   }
 
   leaveBoard(): void {

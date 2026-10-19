@@ -1,12 +1,12 @@
 <div class="page settings">
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <nav class="breadcrumbs">
     <a routerLink="/dashboard">Dashboard</a>
-    <span aria-hidden="true">/</span>
+    <span>/</span>
     @if (board) {
       <a [routerLink]="['/boards', board.id]">{{ board.name }}</a>
-      <span aria-hidden="true">/</span>
+      <span>/</span>
     }
-    <span aria-current="page">Settings</span>
+    <span>Settings</span>
   </nav>
 
   <header class="page-head">
@@ -19,10 +19,10 @@
   </header>
 
   @if (isLoading) {
-    <p class="loading" role="status">Loading board settings...</p>
+    <p class="loading">Loading board settings...</p>
   }
   @else if (errorMessage && !board) {
-    <p class="error" role="alert">{{ errorMessage }}</p>
+    <p class="error">{{ errorMessage }}</p>
   }
   @else if (board) {
     @if (!isOwner()) {
@@ -32,7 +32,7 @@
       </div>
     }
     @if (isOwner()) {
-      <section class="settings-block" aria-labelledby="general-settings-title">
+      <section class="settings-block">
         <div class="intro">
           <h2 id="general-settings-title">General</h2>
           <p>The name and description shown to everyone on this board.</p>
@@ -47,10 +47,10 @@
             <textarea id="description" rows="4" [(ngModel)]="description"></textarea>
           </div>
           @if (successMessage) {
-            <p class="success" role="status">{{ successMessage }}</p>
+            <p class="success">{{ successMessage }}</p>
           }
           @if (errorMessage) {
-            <p class="error" role="alert">{{ errorMessage }}</p>
+            <p class="error">{{ errorMessage }}</p>
           }
           <button type="button" class="btn-main" (click)="saveChanges()" [disabled]="isSaving">
             @if (isSaving) { Saving... } @else { Save changes }
@@ -58,7 +58,7 @@
         </div>
       </section>
 
-      <section class="settings-block" aria-labelledby="member-settings-title">
+      <section class="settings-block">
         <div class="intro">
           <h2 id="member-settings-title">Members</h2>
           <p>Give an existing Planio user access to this board.</p>
@@ -72,10 +72,10 @@
             <button type="button" class="btn" (click)="addParticipant()">Add member</button>
           </div>
           @if (participantMessage) {
-            <p class="success" role="status">{{ participantMessage }}</p>
+            <p class="success">{{ participantMessage }}</p>
           }
           @if (participantError) {
-            <p class="error" role="alert">{{ participantError }}</p>
+            <p class="error">{{ participantError }}</p>
           }
           <div class="members-list">
             @for (user of participants; track user.id) {
@@ -90,7 +90,7 @@
                   <p>{{ user.email }}</p>
                 </div>
                 @if (user.id !== board.ownerId) {
-                  <button type="button" class="btn-link btn-small remove-button" (click)="removeParticipant(user)" [attr.aria-label]="'Remove ' + user.username + ' from board'">Remove</button>
+                  <button type="button" class="btn-link btn-small remove-button" (click)="removeParticipant(user)">Remove</button>
                 }
               </div>
             }
@@ -98,7 +98,7 @@
         </div>
       </section>
 
-      <section class="settings-block" aria-labelledby="label-settings-title">
+      <section class="settings-block">
         <div class="intro">
           <h2 id="label-settings-title">Labels</h2>
           <p>Labels are available for all tasks on this board.</p>
@@ -112,23 +112,23 @@
             <button type="button" class="btn" (click)="createLabel()">Add label</button>
           </div>
           @if (labelMessage) {
-            <p class="success" role="status">{{ labelMessage }}</p>
+            <p class="success">{{ labelMessage }}</p>
           }
           @if (labelError) {
-            <p class="error" role="alert">{{ labelError }}</p>
+            <p class="error">{{ labelError }}</p>
           }
           <div class="labels-list">
             @for (label of labels; track label.id) {
               <div class="label-item">
                 <span class="tag">{{ label.name }}</span>
-                <button type="button" class="btn-link btn-small remove-button" (click)="deleteLabel(label)" [attr.aria-label]="'Delete label ' + label.name">Delete</button>
+                <button type="button" class="btn-link btn-small remove-button" (click)="deleteLabel(label)">Delete</button>
               </div>
             }
           </div>
         </div>
       </section>
 
-      <section class="settings-block danger-zone" aria-labelledby="danger-settings-title">
+      <section class="settings-block danger-zone">
         <div class="intro">
           <h2 id="danger-settings-title">Delete board</h2>
           <p>Deleting the board cannot be undone.</p>

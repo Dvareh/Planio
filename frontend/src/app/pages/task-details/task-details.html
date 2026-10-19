@@ -1,16 +1,16 @@
 <div class="task-page page">
   @if (isLoading) {
-    <p class="loading" role="status">Loading task...</p>
+    <p class="loading">Loading task...</p>
   } @else if (errorMessage) {
-    <p class="error" role="alert">{{ errorMessage }}</p>
+    <p class="error">{{ errorMessage }}</p>
   } @else if (task) {
     <header class="task-head">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <nav class="breadcrumbs">
         <a routerLink="/dashboard">Dashboard</a>
-        <span aria-hidden="true">/</span>
+        <span>/</span>
         <a [routerLink]="['/boards',task.boardId]">{{ board?.name }}</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{{ task.taskKey }}</span>
+        <span>/</span>
+        <span>{{ task.taskKey }}</span>
       </nav>
 
       @if (!editingTask) {
@@ -24,10 +24,10 @@
           </div>
         </div>
         @if (deleteErrorMessage) {
-          <p class="error" role="alert">{{ deleteErrorMessage }}</p>
+          <p class="error">{{ deleteErrorMessage }}</p>
         }
       } @else {
-        <section class="edit-form" aria-labelledby="edit-task-heading">
+        <section class="edit-form">
           <h1 id="edit-task-heading">Edit task</h1>
           <div class="field">
             <label for="edit-task-title">Title</label>
@@ -42,7 +42,7 @@
             <input id="edit-task-due-date" type="date" [(ngModel)]="editDueDate">
           </div>
           @if (editErrorMessage) {
-            <p class="error" role="alert">{{ editErrorMessage }}</p>
+            <p class="error">{{ editErrorMessage }}</p>
           }
           <div class="actions">
             <button type="button" class="btn-main" (click)="saveTask()">Save changes</button>
@@ -55,7 +55,7 @@
     <div class="task-layout">
       <div class="main-column">
         @if (!editingTask) {
-          <section class="panel" aria-labelledby="description-heading">
+          <section class="panel">
             <h2 id="description-heading">Description</h2>
             @if (task.description) {
               <p class="description">{{ task.description }}</p>
@@ -65,7 +65,7 @@
           </section>
         }
 
-        <section class="panel" aria-labelledby="comments-heading">
+        <section class="panel">
           <h2 id="comments-heading">Comments</h2>
           @if (comments.length === 0) {
             <p class="empty-text">No comments yet.</p>
@@ -100,14 +100,14 @@
             <textarea id="new-comment" [(ngModel)]="newCommentText" placeholder="Write a comment..." rows="4"></textarea>
           </div>
           @if (commentErrorMessage) {
-            <p class="error" role="alert">{{ commentErrorMessage }}</p>
+            <p class="error">{{ commentErrorMessage }}</p>
           }
           <button type="button" class="btn-main" (click)="addComment()">Add comment</button>
         </section>
       </div>
 
-      <aside class="side-column" aria-label="Task details">
-        <section class="panel" aria-labelledby="details-heading">
+      <aside class="side-column">
+        <section class="panel">
           <h2 id="details-heading">Details</h2>
           <div class="details-list">
             <div class="task-info-item field">
@@ -139,14 +139,14 @@
           </div>
         </section>
 
-        <section class="panel" aria-labelledby="labels-heading">
+        <section class="panel">
           <h2 id="labels-heading">Labels</h2>
           @if (task.labels.length > 0) {
             <div class="tags">
               @for (label of task.labels; track label.id) {
                 <span class="tag">
                   <span>{{ label.name }}</span>
-                  <button type="button" class="remove-tag" [attr.aria-label]="'Remove label ' + label.name" (click)="removeLabel(label.id)">×</button>
+                  <button type="button" class="remove-tag" (click)="removeLabel(label.id)">×</button>
                 </span>
               }
             </div>
@@ -162,11 +162,11 @@
             }
           </div>
           @if (labelErrorMessage) {
-            <p class="error" role="alert">{{ labelErrorMessage }}</p>
+            <p class="error">{{ labelErrorMessage }}</p>
           }
         </section>
 
-        <section class="panel" aria-labelledby="assignment-heading">
+        <section class="panel">
           <h2 id="assignment-heading">Assignment</h2>
           <div class="assign-form">
             <div class="field">
@@ -188,17 +188,17 @@
             </div>
           </div>
           @if (assignErrorMessage) {
-            <p class="error" role="alert">{{ assignErrorMessage }}</p>
+            <p class="error">{{ assignErrorMessage }}</p>
           }
         </section>
       </aside>
     </div>
   }
 
-  <section class="panel activity" aria-labelledby="activity-heading">
+  <section class="panel activity">
     <h2 id="activity-heading">Activity</h2>
     @if (activityErrorMessage) {
-      <p class="error" role="alert">{{ activityErrorMessage }}</p>
+      <p class="error">{{ activityErrorMessage }}</p>
     } @else if (activities.length === 0) {
       <p class="empty-text">No activity yet.</p>
     } @else {

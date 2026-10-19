@@ -1,15 +1,15 @@
 <div class="notifications page">
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <nav class="breadcrumbs">
     <a routerLink="/dashboard">Dashboard</a>
-    <span aria-hidden="true">/</span>
-    <span aria-current="page">Notifications</span>
+    <span>/</span>
+    <span>Notifications</span>
   </nav>
 
   <header class="notice-head page-head">
     <div>
       <h1>Notifications</h1>
       @if (!isLoading && !errorMessage) {
-        <p class="subtitle" aria-live="polite">You have <strong>{{ unreadCount }}</strong> unread notifications.</p>
+        <p class="subtitle">You have <strong>{{ unreadCount }}</strong> unread notifications.</p>
       }
     </div>
     @if (!isLoading && !errorMessage && unreadCount > 0) {
@@ -18,10 +18,10 @@
   </header>
 
   @if (isLoading) {
-    <p class="loading" role="status">Loading notifications...</p>
+    <p class="loading">Loading notifications...</p>
   }
   @if (!isLoading && errorMessage) {
-    <p class="error" role="alert">{{ errorMessage }}</p>
+    <p class="error">{{ errorMessage }}</p>
   }
   @if (!isLoading && !errorMessage && notifications.length === 0) {
     <div class="empty">
@@ -30,7 +30,7 @@
     </div>
   }
   @if (actionError) {
-    <p class="error" role="alert">{{ actionError }}</p>
+    <p class="error">{{ actionError }}</p>
   }
 
   @if (!isLoading && !errorMessage && notifications.length > 0) {

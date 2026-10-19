@@ -30,4 +30,6 @@ public interface BoardRepository extends JpaRepository<Board,Long> {
        OR :user MEMBER OF b.participants
     """)
     List<Board> findAccessibleBoards(@Param("user") User user);
+
+    boolean existsByOwner_Id(Long userId);
 }

@@ -1,0 +1,217 @@
+<div class="page admin">
+  <header class="page-head">
+    <div>
+      <h1>Administration</h1>
+
+      <p class="subtitle">
+        Manage accounts and check application activity.
+      </p>
+    </div>
+
+    <button type="button" (click)="loadStats()" [disabled]="isStatsLoading">
+      Refresh statistics
+    </button>
+  </header>
+
+  @if (statsError) {
+    <p class="error">{{ statsError }}</p>
+  }
+
+  <dl class="stats">
+    <div>
+      <dt>Users</dt>
+      <dd>{{ stats?.totalUsers ?? '-' }}</dd>
+    </div>
+
+    <div>
+      <dt>Boards</dt>
+      <dd>{{ stats?.totalBoards ?? '-' }}</dd>
+    </div>
+
+    <div>
+      <dt>Tasks</dt>
+      <dd>{{ stats?.totalTasks ?? '-' }}</dd>
+    </div>
+
+    <div>
+      <dt>Overdue tasks</dt>
+      <dd>{{ stats?.overdueTasks ?? '-' }}</dd>
+    </div>
+  </dl>
+
+  <p class="note">
+    Overdue tasks include unfinished tasks with a deadline before today.
+  </p>
+
+  <section>
+    <h2 id="users-title">Users</h2>
+
+    <form class="filters" (ngSubmit)="applyFilters()">
+      <div class="field search">
+        <label for="user-search">Name or email</label>
+
+        <input id="user-search" name="search" type="search" maxlength="255" [(ngModel)]="search" placeholder="Search users" [disabled]="isBusy">
+      </div>
+
+      <div class="field">
+        <label for="role-filter">Role</label>
+
+        <select id="role-filter" name="role" [(ngModel)]="role" (change)="applyFilters()" [disabled]="isBusy">
+          <option value="">All roles</option>
+          <option value="USER">User</option>
+          <option value="ADMIN">Admin</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="page-size">Per page</label>
+
+        <select id="page-size" name="size" [(ngModel)]="size" (change)="applyFilters()" [disabled]="isBusy">
+          <option [ngValue]="10">10</option>
+          <option [ngValue]="20">20</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-main" [disabled]="isBusy">
+        Search
+      </button>
+
+      <button type="button" (click)="resetFilters()" [disabled]="isBusy">
+        Reset
+      </button>
+    </form>
+
+    @if (successMessage) {
+      <p class="success">{{ successMessage }}</p>
+    }
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+
+      @if (!deleteCandidate) {
+        <button type="button" (click)="loadUsers()" [disabled]="isBusy">
+          Retry
+        </button>
+      }
+    }
+
+    @if (deleteCandidate; as user) {
+      <section class="delete-box">
+        <h3 id="delete-title">Delete {{ user.username }}?</h3>
+
+        <p>
+          This permanently deletes the account, its notifications
+          and all comments written by this user.
+          Board memberships and task assignments will be removed.
+          Shared tasks and activity history will remain.
+        </p>
+
+        <p>
+          Accounts that own boards cannot be deleted until
+          their boards are removed.
+        </p>
+
+        <form (ngSubmit)="deleteUser()">
+          <div class="field">
+            <label for="delete-email">
+              Type {{ user.email }} to confirm
+            </label>
+
+            <input id="delete-email" name="deleteEmail" type="text" autocomplete="off" spellcheck="false" [(ngModel)]="deleteEmail" [disabled]="deletingId !== null">
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="delete-btn" [disabled]="deletingId !== null || deleteEmail.trim() !== user.email">
+              {{
+                deletingId !== null
+                  ? 'Deleting...'
+                  : 'Delete account permanently'
+              }}
+            </button>
+
+            <button type="button" (click)="cancelDelete()" [disabled]="deletingId !== null">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </section>
+    }
+
+    @if (isLoading) {
+      <p class="loading">Loading users...</p>
+    } @else if (users.length) {
+      <div class="table-wrap">
+        <table>
+          <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Role</th>
+            <th scope="col">Action</th>
+          </tr>
+          </thead>
+
+          <tbody>
+            @for (user of users; track user.id) {
+              <tr>
+                <td>{{ user.id }}</td>
+
+                <td class="name">
+                  {{ user.username }}
+
+                  @if (user.id === auth.currentUser?.id) {
+                    <small>(you)</small>
+                  }
+                </td>
+
+                <td class="email">{{ user.email }}</td>
+
+                <td>
+                  <select [(ngModel)]="selectedRoles[user.id]" [disabled]="user.id === auth.currentUser?.id || isBusy">
+                    <option value="USER">User</option>
+                    <option value="ADMIN">Admin</option>
+                  </select>
+                </td>
+
+                <td>
+                  <div class="actions">
+                    <button type="button" class="btn-small" (click)="saveRole(user)" [disabled]="!canSave(user)">
+                      {{ savingId === user.id ? 'Saving...' : 'Save' }}
+                    </button>
+
+                    <button type="button" class="btn-small delete-btn" (click)="requestDelete(user)" [disabled]="!canDelete(user)">
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else if (!errorMessage) {
+      <p class="empty">No users match these filters.</p>
+    }
+
+    @if (totalPages > 0) {
+      <nav class="pagination">
+        <p>
+          {{ totalElements }}
+          {{ totalElements === 1 ? 'user' : 'users' }}
+          Page {{ page + 1 }} of {{ totalPages }}
+        </p>
+
+        <div>
+          <button type="button" (click)="changePage(-1)" [disabled]="isBusy || page === 0">
+            Previous
+          </button>
+
+          <button type="button" (click)="changePage(1)" [disabled]="isBusy || page + 1 >= totalPages">
+            Next
+          </button>
+        </div>
+      </nav>
+    }
+  </section>
+</div>

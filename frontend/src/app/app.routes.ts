@@ -11,6 +11,7 @@ import { TaskDetails } from './pages/task-details/task-details';
 import { Notifications } from './pages/notifications/notifications';
 import {Profile} from './pages/profile/profile';
 import { BoardSettings } from './pages/board-settings/board-settings';
+import { adminGuard } from './guards/admin-guard';
 
 export const routes: Routes = [
   {
@@ -45,6 +46,12 @@ export const routes: Routes = [
       { path: 'tasks/:id', component: TaskDetails },
       { path: 'notifications', component: Notifications },
       { path: 'profile', component: Profile },
+      {
+        path: 'admin',
+        canActivate: [adminGuard],
+        loadComponent: () =>
+          import('./pages/admin/admin').then(m => m.Admin),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

@@ -15,4 +15,6 @@ public interface NotificationRepository extends JpaRepository<Notification, Long
     List<Notification> findByUserAndReadFalseOrderBySentAtDesc(User user);
 
     void deleteByTask_Id(Long taskId);
+
+    void deleteByUser_Id(Long userId);
 }

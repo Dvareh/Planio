@@ -1,5 +1,7 @@
-<nav class="menu" aria-label="Main navigation">
-  <a routerLink="/dashboard" routerLinkActive="active" ariaCurrentWhenActive="page">Dashboard</a>
-  <a routerLink="/notifications" routerLinkActive="active" ariaCurrentWhenActive="page">Notifications</a>
-  <a routerLink="/profile" routerLinkActive="active" ariaCurrentWhenActive="page">Profile</a>
+<nav class="menu">
+  <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+  <a routerLink="/profile" routerLinkActive="active">Profile</a>
+  @if (auth.currentUser?.role === 'ADMIN') {
+    <a routerLink="/admin" routerLinkActive="active">Administration</a>
+  }
 </nav>

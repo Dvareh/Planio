@@ -16,8 +16,7 @@
     <div class="field">
       <label for="boardKey">Board key <span class="optional">(optional)</span></label>
       <input id="boardKey" type="text" name="boardKey" maxlength="10" [(ngModel)]="boardKey"
-             [placeholder]="suggestedKey" autocomplete="off" spellcheck="false"
-             aria-describedby="board-key-help">
+             [placeholder]="suggestedKey" autocomplete="off" spellcheck="false">
       @if (!boardKey.trim()) {
         <small class="key-hint">Suggested key: <strong>{{ suggestedKey }}</strong></small>
       }

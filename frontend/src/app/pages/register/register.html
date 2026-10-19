@@ -1,5 +1,5 @@
 <div class="auth-page">
-  <section class="auth-card" aria-labelledby="register-title">
+  <section class="auth-card">
     <header class="auth-head">
       <p class="brand">Planio</p>
       <h1 id="register-title">Register</h1>
@@ -22,13 +22,13 @@
       <div class="field">
         <label for="register-password">Password</label>
         <input id="register-password" type="password" name="password" [(ngModel)]="password"
-               autocomplete="new-password" aria-describedby="register-password-help"
+               autocomplete="new-password"
                minlength="8" required>
         <small id="register-password-help" class="hint">Use at least 8 characters.</small>
       </div>
 
       @if (errorMessage) {
-        <p class="error" role="alert">{{ errorMessage }}</p>
+        <p class="error">{{ errorMessage }}</p>
       }
 
       <button type="submit" class="btn-main">Register</button>

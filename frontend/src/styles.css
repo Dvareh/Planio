@@ -108,16 +108,6 @@ svg {
   color: var(--text);
 }
 
-:where(button,
-input,
-select,
-textarea,
-a,
-[tabindex]):focus-visible {
-  outline: 3px solid var(--green);
-  outline-offset: 3px;
-}
-
 button {
   display: inline-flex;
   align-items: center;
@@ -499,15 +489,5 @@ form {
 
   .auth-card {
     padding: 24px 20px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto;
-    animation: none;
-    transition: none;
   }
 }

@@ -1,5 +1,5 @@
 <div class="auth-page">
-  <section class="auth-card" aria-labelledby="login-title">
+  <section class="auth-card">
     <header class="auth-head">
       <p class="brand">Planio</p>
       <h1 id="login-title">Login</h1>
@@ -18,7 +18,7 @@
       </div>
 
       @if (errorMessage) {
-        <p class="error" role="alert">{{ errorMessage }}</p>
+        <p class="error">{{ errorMessage }}</p>
       }
 
       <button type="submit" class="btn-main">Login</button>

@@ -1,9 +1,9 @@
 <div class="page board-page">
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <nav class="breadcrumbs">
     <a routerLink="/dashboard">Dashboard</a>
-    <span aria-hidden="true">/</span>
+    <span>/</span>
     @if (board) {
-      <span aria-current="page">{{ board.name }}</span>
+      <span>{{ board.name }}</span>
     }
   </nav>
 
@@ -22,13 +22,13 @@
       }
       <button type="button" class="btn-main" (click)="showCreateForm = true">Add task</button>
       @if (canLeave()) {
-        <button #leaveButton type="button" class="btn-danger" (click)="showLeaveConfirm = true" [disabled]="isLeaving">Leave board</button>
+        <button type="button" class="btn-danger" (click)="showLeaveConfirm = true" [disabled]="isLeaving">Leave board</button>
       }
     </div>
   </header>
 
   @if (showLeaveConfirm && canLeave()) {
-    <section class="leave-box" aria-labelledby="leave-title" [attr.aria-busy]="isLeaving">
+    <section class="leave-box">
       <h2 id="leave-title">Leave this board?</h2>
       <p>Your assigned tasks will become unassigned. You will lose access until the owner adds you again.</p>
       <div class="buttons">
@@ -38,7 +38,7 @@
         <button type="button" class="btn" (click)="cancelLeave()" [disabled]="isLeaving">Cancel</button>
       </div>
       @if (leaveError) {
-        <p class="error" role="alert">{{ leaveError }}</p>
+        <p class="error">{{ leaveError }}</p>
       }
     </section>
   }
@@ -64,7 +64,7 @@
     </div>
   </details>
 
-  <section class="filters" aria-labelledby="board-filters-title">
+  <section class="filters">
     <div class="section-head">
       <h2 id="board-filters-title">Filters</h2>
       <div class="filter-buttons">
@@ -140,14 +140,14 @@
     </div>
   </section>
 
-  <section aria-labelledby="board-tasks-title">
+  <section>
     <div class="section-head task-head">
       <h2 id="board-tasks-title">Tasks</h2>
-      <p class="task-count" aria-live="polite">Loaded {{ tasks.length }} of {{ totalElements }} tasks</p>
+      <p class="task-count">Loaded {{ tasks.length }} of {{ totalElements }} tasks</p>
     </div>
-    <div class="kanban" cdkDropListGroup role="region" aria-label="Task board; scroll horizontally to see all columns" tabindex="0">
+    <div class="kanban" cdkDropListGroup>
       @for (column of columns; track column.status) {
-        <section class="column" [attr.data-status]="column.status" [attr.aria-label]="column.title">
+        <section class="column" [attr.data-status]="column.status">
           <div class="column-head">
             <h3>{{ column.title }}</h3>
             @if (column.tasks.length != 1) {
@@ -184,9 +184,9 @@
         </section>
       }
     </div>
-    <div class="feedback" aria-live="polite">
+    <div class="feedback">
       @if (taskLoadError) {
-        <p class="error" role="alert">{{ taskLoadError }}</p>
+        <p class="error">{{ taskLoadError }}</p>
       }
       @if (isLoadingTasks) {
         <p class="loading">Loading tasks...</p>

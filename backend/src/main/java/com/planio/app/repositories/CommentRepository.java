@@ -12,5 +12,5 @@ public interface CommentRepository extends JpaRepository<Comment, Long> {
 
     void deleteByTask_Id(Long taskId);
 
-
+    void deleteByUser_Id(Long userId);
 }

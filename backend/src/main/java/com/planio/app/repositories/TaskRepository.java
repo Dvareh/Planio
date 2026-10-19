@@ -14,6 +14,7 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.List;
 
 @Repository
@@ -117,5 +118,11 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     List<Task> findByBoard_IdAndLabels_Id(Long boardId, Long labelId);
 
     List<Task> findByBoard_Id(Long boardId);
+
+    List<Task> findByAssignedUser_Id(Long userId);
+
+    long countByDueDateBeforeAndStatusIn(LocalDate date, Collection<TaskStatus> statuses);
+
+
 
 }
