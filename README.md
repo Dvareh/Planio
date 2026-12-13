@@ -38,7 +38,7 @@ It helps users organize work on shared boards, manage tasks, track deadlines, an
 - Authenticate API requests with JWT.
 - Update your profile and change your password.
 - Access boards and tasks as an owner or participant.
-- List users and change their roles through the administration API.
+- List users and change their roles through the admin panel and administration API.
 
 ### Deadline reminders
 
@@ -143,7 +143,7 @@ export const environment = {
 };
 ```
 
-Use `localhost:4200` for local development, as this origin is allowed by the backend's CORS configuration.
+> **Note:** The repository defaults to `apiUrl: ''` for production deployment behind nginx. When running locally, set `apiUrl` to `'http://localhost:8080'` and use `localhost:4200` (allowed by the backend's CORS configuration).
 
 ### 6. Try the application
 
