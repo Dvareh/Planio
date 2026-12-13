@@ -8,8 +8,9 @@ It helps users organize work on shared boards, manage tasks, track deadlines, an
 
 ## Versions
 
-- **`main`** — the functional application with a basic interface.
-- **`server-deploy`** — the deployed version with the styled interface.
+- **`main`** — current release with the styled interface, admin panel, and latest updates.
+- **`server-deploy`** — deployment branch synced with the live server.
+- **`archive/basic-ui`** — archived early version with the basic unstyled interface.
 
 ## Features
 
