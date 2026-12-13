@@ -210,11 +210,11 @@ public class TaskService {
 
         boardAccessService.checkAccess(task.getBoard(), currentUser);
 
-        LocalDate newDueDate = updateTaskDTO.getDueDate();
+//        LocalDate newDueDate = updateTaskDTO.getDueDate();
 
-        if (!Objects.equals(newDueDate, task.getDueDate()) && newDueDate.isBefore(LocalDate.now())) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Due date cannot be in the past");
-        }
+//        if (!Objects.equals(newDueDate, task.getDueDate()) && newDueDate.isBefore(LocalDate.now())) {
+//            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Due date cannot be in the past");
+//        }
 
         String oldTitle = task.getTitle();
         String oldDescription = task.getDescription();

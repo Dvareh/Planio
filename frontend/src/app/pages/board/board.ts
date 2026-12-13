@@ -33,7 +33,7 @@ import {Subscription} from 'rxjs';
     TaskPriorityLabelPipe,
     CdkDropListGroup,
     CdkDropList,
-    CdkDrag
+    CdkDrag,
   ],
   templateUrl: './board.html',
   styleUrl: './board.css',
@@ -44,12 +44,12 @@ export class Board implements OnInit, OnDestroy {
   tasks: Task[] = [];
 
   showCreateForm = false;
+  showMoreFilters = false;
 
   participants: User[] = [];
 
   sortBy = 'dueDate';
   direction = 'asc';
-
 
   search = '';
 
@@ -164,28 +164,30 @@ export class Board implements OnInit, OnDestroy {
     this.isLoadingTasks = true;
     this.taskLoadError = '';
 
-    this.taskRequest = this.taskService.getTasks({
-      ...this.activeFilters,
-      page: this.nextPage,
-    }).subscribe({
-      next: (response) => {
-        this.tasks = [...this.tasks, ...response.content];
-        this.nextPage = response.number + 1;
-        this.totalPages = response.totalPages;
-        this.totalElements = response.totalElements;
-        this.isLoadingTasks = false;
+    this.taskRequest = this.taskService
+      .getTasks({
+        ...this.activeFilters,
+        page: this.nextPage,
+      })
+      .subscribe({
+        next: (response) => {
+          this.tasks = [...this.tasks, ...response.content];
+          this.nextPage = response.number + 1;
+          this.totalPages = response.totalPages;
+          this.totalElements = response.totalElements;
+          this.isLoadingTasks = false;
 
-        this.buildKanbanColumns();
-        this.changeDetectorRef.detectChanges();
-      },
-      error: (error) => {
-        console.error('Failed to load tasks', error);
+          this.buildKanbanColumns();
+          this.changeDetectorRef.detectChanges();
+        },
+        error: (error) => {
+          console.error('Failed to load tasks', error);
 
-        this.taskLoadError = 'Failed to load tasks. Please try again.';
-        this.isLoadingTasks = false;
-        this.changeDetectorRef.detectChanges();
-      },
-    });
+          this.taskLoadError = 'Failed to load tasks. Please try again.';
+          this.isLoadingTasks = false;
+          this.changeDetectorRef.detectChanges();
+        },
+      });
   }
 
   ngOnDestroy(): void {
@@ -193,19 +195,16 @@ export class Board implements OnInit, OnDestroy {
   }
 
   loadLabels(): void {
+    this.labelService.getBoardLabels(this.boardId).subscribe({
+      next: (labels) => {
+        this.labels = labels;
 
-    this.labelService
-      .getBoardLabels(this.boardId)
-      .subscribe({
-        next: (labels) => {
-          this.labels = labels;
-
-          this.changeDetectorRef.detectChanges();
-        },
-        error: (error) => {
-          console.error('Failed to load labels', error);
-        }
-      });
+        this.changeDetectorRef.detectChanges();
+      },
+      error: (error) => {
+        console.error('Failed to load labels', error);
+      },
+    });
   }
 
   onTaskCreated(): void {
@@ -232,9 +231,12 @@ export class Board implements OnInit, OnDestroy {
   canLeave(): boolean {
     const userId = this.auth.currentUser?.id;
 
-    return !!this.board && userId !== undefined
-      && this.board.ownerId !== userId
-      && this.participants.some(user => user.id === userId);
+    return (
+      !!this.board &&
+      userId !== undefined &&
+      this.board.ownerId !== userId &&
+      this.participants.some((user) => user.id === userId)
+    );
   }
 
   cancelLeave(): void {
@@ -267,12 +269,10 @@ export class Board implements OnInit, OnDestroy {
   }
 
   applyFilters(): void {
-
     this.loadTasks();
   }
 
   clearFilters(): void {
-
     this.search = '';
 
     this.selectedStatus = '';
@@ -290,18 +290,14 @@ export class Board implements OnInit, OnDestroy {
     this.loadTasks();
   }
 
-
   buildKanbanColumns(): void {
     for (const column of this.columns) {
-      column.tasks = this.tasks.filter(task => task.status === column.status);
+      column.tasks = this.tasks.filter((task) => task.status === column.status);
     }
   }
 
   dropTask(event: CdkDragDrop<Task[]>, newStatus: TaskStatus): void {
-    if (
-      event.previousContainer === event.container ||
-      this.isLoadingTasks
-    ) {
+    if (event.previousContainer === event.container || this.isLoadingTasks) {
       return;
     }
 
@@ -312,7 +308,7 @@ export class Board implements OnInit, OnDestroy {
       event.previousContainer.data,
       event.container.data,
       event.previousIndex,
-      event.currentIndex
+      event.currentIndex,
     );
 
     task.status = newStatus;

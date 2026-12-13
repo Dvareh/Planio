@@ -21,7 +21,6 @@ public class TaskDTO {
     private String description;
 
     @NotNull(message = "Due date is required")
-    @FutureOrPresent(message = "Due date cannot be in the past")
     private LocalDate dueDate;
 
     private TaskStatus status;

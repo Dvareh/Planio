@@ -46,10 +46,10 @@ export class CreateTaskModal {
       return;
     }
 
-    if (this.task.dueDate < this.today) {
-      this.errorMsg = 'Due date cannot be in the past.';
-      return;
-    }
+    // if (this.task.dueDate < this.today) {
+    //   this.errorMsg = 'Due date cannot be in the past.';
+    //   return;
+    // }
 
     const newTask: CreateTask = {
       title: this.task.title,
@@ -86,18 +86,18 @@ export class CreateTaskModal {
     this.close.emit();
   }
 
-  get today(): string {
-    const parts = new Intl.DateTimeFormat('en', {
-      timeZone: 'Europe/Warsaw',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    }).formatToParts(new Date());
-
-    const year = parts.find(part => part.type === 'year')!.value;
-    const month = parts.find(part => part.type === 'month')!.value;
-    const day = parts.find(part => part.type === 'day')!.value;
-
-    return `${year}-${month}-${day}`;
-  }
+  // get today(): string {
+  //   const parts = new Intl.DateTimeFormat('en', {
+  //     timeZone: 'Europe/Warsaw',
+  //     year: 'numeric',
+  //     month: '2-digit',
+  //     day: '2-digit',
+  //   }).formatToParts(new Date());
+  //
+  //   const year = parts.find(part => part.type === 'year')!.value;
+  //   const month = parts.find(part => part.type === 'month')!.value;
+  //   const day = parts.find(part => part.type === 'day')!.value;
+  //
+  //   return `${year}-${month}-${day}`;
+  // }
 }

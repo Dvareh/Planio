@@ -480,10 +480,10 @@ export class TaskDetails {
       return;
     }
 
-    if (this.editDueDate !== this.task.dueDate && this.editDueDate < this.today) {
-      this.editErrorMessage = 'Due date cannot be in the past.';
-      return;
-    }
+    // if (this.editDueDate !== this.task.dueDate && this.editDueDate < this.today) {
+    //   this.editErrorMessage = 'Due date cannot be in the past.';
+    //   return;
+    // }
 
     const request: UpdateTask = {
       title,

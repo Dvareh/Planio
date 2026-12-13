@@ -68,6 +68,9 @@
     <div class="section-head">
       <h2 id="board-filters-title">Filters</h2>
       <div class="filter-buttons">
+        <button type="button" class="btn btn-small" (click)="showMoreFilters = !showMoreFilters">
+          {{ showMoreFilters ? 'Hide filters' : 'More filters' }}
+        </button>
         <button type="button" class="btn btn-small" (click)="applyFilters()">Apply filters</button>
         <button type="button" class="btn-link btn-small" (click)="clearFilters()">Clear</button>
       </div>
@@ -75,68 +78,70 @@
     <div class="filter-fields">
       <label class="search-field" for="board-search">
         Search
-        <input id="board-search" type="search" placeholder="Search by title" [(ngModel)]="search">
+        <input id="board-search" type="search" placeholder="Search by title" [(ngModel)]="search" (keyup.enter)="applyFilters()">
       </label>
-      <label for="board-status">
-        Status
-        <select id="board-status" [(ngModel)]="selectedStatus">
-          <option value="">All statuses</option>
-          <option value="TODO">To do</option>
-          <option value="IN_PROGRESS">In progress</option>
-          <option value="DONE">Done</option>
-          <option value="CANCELLED">Cancelled</option>
-        </select>
-      </label>
-      <label for="board-priority">
-        Priority
-        <select id="board-priority" [(ngModel)]="selectedPriority">
-          <option value="">All priorities</option>
-          <option value="LOW">Low</option>
-          <option value="MEDIUM">Medium</option>
-          <option value="HIGH">High</option>
-          <option value="URGENT">Urgent</option>
-        </select>
-      </label>
-      <label for="board-assignee">
-        Assigned user
-        <select id="board-assignee" [(ngModel)]="selectedAssignedUserId">
-          <option [ngValue]="null">All users</option>
-          @for (user of participants; track user.id) {
-            <option [ngValue]="user.id">{{ user.username }}</option>
-          }
-        </select>
-      </label>
-      <label for="board-label">
-        Label
-        <select id="board-label" [(ngModel)]="selectedLabelId">
-          <option [ngValue]="null">All labels</option>
-          @for (label of labels; track label.id) {
-            <option [ngValue]="label.id">{{ label.name }}</option>
-          }
-        </select>
-      </label>
-      <label for="board-due-from">
-        Due from
-        <input id="board-due-from" type="date" [(ngModel)]="dueDateFrom">
-      </label>
-      <label for="board-due-to">
-        Due to
-        <input id="board-due-to" type="date" [(ngModel)]="dueDateTo">
-      </label>
-      <label for="board-sort">
-        Sort by
-        <select id="board-sort" [(ngModel)]="sortBy">
-          <option value="dueDate">Due date</option>
-          <option value="title">Title</option>
-        </select>
-      </label>
-      <label for="board-direction">
-        Direction
-        <select id="board-direction" [(ngModel)]="direction">
-          <option value="asc">Ascending</option>
-          <option value="desc">Descending</option>
-        </select>
-      </label>
+      @if (showMoreFilters) {
+        <label for="board-status">
+          Status
+          <select id="board-status" [(ngModel)]="selectedStatus">
+            <option value="">All statuses</option>
+            <option value="TODO">To do</option>
+            <option value="IN_PROGRESS">In progress</option>
+            <option value="DONE">Done</option>
+            <option value="CANCELLED">Cancelled</option>
+          </select>
+        </label>
+        <label for="board-priority">
+          Priority
+          <select id="board-priority" [(ngModel)]="selectedPriority">
+            <option value="">All priorities</option>
+            <option value="LOW">Low</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="HIGH">High</option>
+            <option value="URGENT">Urgent</option>
+          </select>
+        </label>
+        <label for="board-assignee">
+          Assigned user
+          <select id="board-assignee" [(ngModel)]="selectedAssignedUserId">
+            <option [ngValue]="null">All users</option>
+            @for (user of participants; track user.id) {
+              <option [ngValue]="user.id">{{ user.username }}</option>
+            }
+          </select>
+        </label>
+        <label for="board-label">
+          Label
+          <select id="board-label" [(ngModel)]="selectedLabelId">
+            <option [ngValue]="null">All labels</option>
+            @for (label of labels; track label.id) {
+              <option [ngValue]="label.id">{{ label.name }}</option>
+            }
+          </select>
+        </label>
+        <label for="board-due-from">
+          Due from
+          <input id="board-due-from" type="date" [(ngModel)]="dueDateFrom">
+        </label>
+        <label for="board-due-to">
+          Due to
+          <input id="board-due-to" type="date" [(ngModel)]="dueDateTo">
+        </label>
+        <label for="board-sort">
+          Sort by
+          <select id="board-sort" [(ngModel)]="sortBy">
+            <option value="dueDate">Due date</option>
+            <option value="title">Title</option>
+          </select>
+        </label>
+        <label for="board-direction">
+          Direction
+          <select id="board-direction" [(ngModel)]="direction">
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+          </select>
+        </label>
+      }
     </div>
   </section>
 
