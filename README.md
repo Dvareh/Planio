@@ -4,7 +4,7 @@ Planio is a full-stack task and project management application built with Spring
 
 It helps users organize work on shared boards, manage tasks, track deadlines, and collaborate through comments and task activity history.
 
-**[Open live application](https://alekphoto.com/)**
+**[Open live application](https://planio.artiom-prilepschi.org/)**
 
 ## Versions
 
